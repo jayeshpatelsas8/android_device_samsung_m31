@@ -45,7 +45,8 @@
 # Etc
 /modem              emmc         /dev/block/by-name/radio            flags=display="Modem";backup=1;
 /metadata           ext4         /dev/block/by-name/metadata         flags=display="Metadata";backup=1;
-/data               f2fs         /dev/block/by-name/userdata
+/data               f2fs         /dev/block/by-name/userdata         flags=display="Data";backup=1;wipeingui;fileencryption=ice
+
 /cache				ext4	     /dev/block/by-name/cache  	         flags=display="Cache";backup=1;
 /efs                ext4         /dev/block/by-name/efs              flags=display="Efs";backup=1;
 /sec_efs            ext4         /dev/block/by-name/sec_efs          flags=display="Sec Efs";backup=1;

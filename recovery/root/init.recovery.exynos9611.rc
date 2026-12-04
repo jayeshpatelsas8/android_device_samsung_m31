@@ -19,3 +19,13 @@ on fs
 
 on boot
     setprop sys.usb.config adb
+
+on early-fs
+    mount_all /system/etc/recovery.fstab --early
+
+on fs
+    # Ensure metadata is mounted before vold tries to decrypt data
+    mount ext4 /dev/block/by-name/metadata /metadata wait,first_stage_mount
+    start vold
+    setprop ro.crypto.state encrypted
+    setprop ro.crypto.type file
